@@ -8,6 +8,7 @@ import {
   Database,
   ShieldCheck,
   Plane,
+  Orbit,
   Layers3,
   MessageSquareText,
   MousePointer2,
@@ -27,14 +28,19 @@ const projects = [
     description: "A full stack AI analyst for India crime statistics. Natural-language questions become validated, read-only PostgreSQL queries, with grounded answers, comparisons and source context.",
     tags: ["React", "TypeScript", "Python", "FastAPI", "Gemini", "PostgreSQL"],
     result: "Database-grounded answers with SQL validation and deterministic fallbacks",
-    accent: "crime", preview: "crimebase" as const, route: "/work/crimebase" },
+    accent: "crime", preview: "crimebase" as const, route: "/work/crimebase", live: "https://crimebase-bw3m.onrender.com/" },
   { index: "02", title: "TripWeave", eyebrow: "Agentic AI · Travel planning",
     description: "An India-focused travel assistant built with LangGraph and Gemini. Guided conversations collect preferences, research destinations and produce structured itineraries with saved plans and streamed progress.",
     tags: ["LangGraph", "LangChain", "Gemini", "FastAPI", "React", "SSE"],
     result: "Resumable planning conversations with checkpoints and validated daily schedules",
-    accent: "travel", preview: "tripweave" as const, route: "/work/tripweave" },
+    accent: "travel", preview: "tripweave" as const, route: "/work/tripweave", live: "https://tripweave-guru-demo.onrender.com/" },
+  { index: "03", title: "Grahavani", eyebrow: "AI full stack · Vedic astrology",
+    description: "An Android-first Vedic astrology app for English, Telugu and Tamil users. A FastAPI service computes birth charts, Panchangam, horoscope periods and compatibility, while Claude explains the computed positions in plain language.",
+    tags: ["React Native", "Expo", "Python", "FastAPI", "Claude", "PostgreSQL"],
+    result: "Calculations stay deterministic, and AI only explains the computed positions",
+    accent: "vedic", preview: "grahavani" as const, route: "/work/grahavani", live: "https://vedic-jyotish-web-bfid.onrender.com/" },
   {
-    index: "03",
+    index: "04",
     title: "AskRocky for ClearPath",
     eyebrow: "Embedded AI · Enterprise HR",
     description:
@@ -46,7 +52,7 @@ const projects = [
     route: "/work/askrocky",
   },
   {
-    index: "04",
+    index: "05",
     title: "PulseIQ AI Operations",
     eyebrow: "AI analytics · Enterprise operations",
     description:
@@ -58,7 +64,7 @@ const projects = [
     route: "/work/pulseiq",
   },
   {
-    index: "05",
+    index: "06",
     title: "Ethiqly Learning Platform",
     eyebrow: "EdTech · Classroom experience",
     description:
@@ -70,7 +76,7 @@ const projects = [
     route: "/work/ethiqly",
   },
   {
-    index: "06",
+    index: "07",
     title: "Banking Forms Platform",
     eyebrow: "FinTech · Workflow modernization",
     description:
@@ -85,13 +91,19 @@ const projects = [
 
 const tools = ["RAG", "GenAI", "MCP", "Redux", "Python", "TypeScript", "LangGraph", "LangChain", "FastAPI", "React", "PostgreSQL", "pgvector", "Server-Sent Events", "REST APIs", "GitHub", "Vite", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Bootstrap", "Material UI", "Ant Design", "Angular Material", "Figma", "User flows", "Interaction design", "Prototyping", "Design systems", "Accessibility"];
 
-function ProductPreview({ type }: { type: "assistant" | "pulseiq" | "learning" | "banking" | "crimebase" | "tripweave" }) {
+function ProductPreview({ type }: { type: "assistant" | "pulseiq" | "learning" | "banking" | "crimebase" | "tripweave" | "grahavani" }) {
   if (type === "crimebase" || type === "tripweave") {
     const crime = type === "crimebase";
     return <div className={`preview-window engineering-preview ${crime ? "crime-preview" : "travel-preview"}`} aria-hidden="true">
       <div className="window-bar"><i /><i /><i /><span>{crime ? "CrimeBase · AI analyst" : "TripWeave · Travel companion"}</span></div>
       <div className="engineering-preview-shell"><aside><span className="engineering-mark">{crime ? <Database size={20} /> : <Plane size={20} />}</span><b>{crime ? "CrimeBase" : "TripWeave"}</b><span>{crime ? "AI analyst" : "Plan a journey"}</span><span>{crime ? "Data coverage" : "Saved itineraries"}</span><small>{crime ? "GROUNDED ANALYTICS" : "LANGGRAPH WORKFLOW"}</small></aside>
       <div className="engineering-preview-main"><small>{crime ? "QUESTION → QUERY → EVIDENCE" : "RESEARCH → PLAN → VALIDATE"}</small><h3>{crime ? "Ask the data." : "A journey, thoughtfully planned."}</h3><div className="engineering-question">{crime ? "Compare crime trends across states" : "Help me plan a trip to Jaipur"}<Sparkles size={14} /></div><div className="engineering-answer"><b>{crime ? "Read-only SQL validation" : "Your planning workflow"}</b>{(crime ? ["Approved tables & bounded queries", "Database results & source context", "Comparisons with data caveats"] : ["Collect preferences & research sources", "Build a timed daily itinerary", "Validate, save & resume"]).map(line => <span key={line}><Check size={11} />{line}</span>)}</div><p className="preview-caption">Illustrative workflow preview</p></div></div></div>;
+  }
+  if (type === "grahavani") {
+    return <div className="preview-window engineering-preview vedic-preview" aria-hidden="true">
+      <div className="window-bar"><i /><i /><i /><span>Grahavani · Vedic astrology</span></div>
+      <div className="engineering-preview-shell"><aside><span className="engineering-mark"><Orbit size={20} /></span><b>Grahavani</b><span>Birth chart</span><span>Panchangam</span><span>Matching</span><small>EN · తెలుగు · தமிழ்</small></aside>
+      <div className="engineering-preview-main"><small>BIRTH DETAILS → EPHEMERIS → READING</small><h3>Your chart, clearly explained.</h3><div className="engineering-question">Explain my current Saturn transit<Sparkles size={14} /></div><div className="engineering-answer"><b>Computed with PyJHora · Lahiri</b>{["Rasi, Navamsa & D1–D60 charts", "Vimshottari dasha & Gochara transits", "AI reading from positions only"].map(line => <span key={line}><Check size={11} />{line}</span>)}</div><p className="preview-caption">Illustrative workflow preview</p></div></div></div>;
   }
   if (type === "assistant") {
     return (
@@ -180,13 +192,13 @@ export default function Home() {
 
         <div className="hero-canvas reveal delay-1" aria-label="AI workflows and full stack product engineering">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="canvas-label"><span>SELECTED PROJECTS</span><b>06 PROJECTS</b></div>
+          <div className="canvas-label"><span>SELECTED PROJECTS</span><b>07 PROJECTS</b></div>
           <div className="floating-card flow-card"><small>AI WORKFLOW</small><div className="flow-row"><i /><span /><i /><span /><i /></div><b>From question to<br />confident answer</b></div>
           <div className="floating-card component-card"><small>GUARDRAILS</small><div className="toggle-row"><span>Confidence</span><i><b /></i></div><div className="color-row"><i /><i /><i /><i /></div></div>
           <div className="floating-card prototype-card"><div className="phone-head"><span /><i /></div><small>GOOD MORNING</small><h3>What can I help<br />you find?</h3><div className="fake-input">Ask a question <Sparkles size={14} /></div><div className="waveform"><i /><i /><i /><i /><i /><i /><i /></div></div>
           <div className="cursor-tag"><MousePointer2 size={20} fill="currentColor" /><span>Guru</span></div>
           <div className="canvas-footer"><span>Gemini</span><span>FastAPI</span><span>React</span></div>
-          <div className="canvas-project-nav" aria-label="Jump to a selected project"><a href="#project-01"><b>01</b><span>CrimeBase</span></a><a href="#project-02"><b>02</b><span>TripWeave</span></a><a href="#project-03"><b>03</b><span>AskRocky</span></a><a href="#work"><b>06</b><span>All projects</span></a></div>
+          <div className="canvas-project-nav" aria-label="Jump to a selected project"><a href="#project-01"><b>01</b><span>CrimeBase</span></a><a href="#project-02"><b>02</b><span>TripWeave</span></a><a href="#project-03"><b>03</b><span>Grahavani</span></a><a href="#work"><b>07</b><span>All projects</span></a></div>
         </div>
       </section>
 
@@ -209,7 +221,7 @@ export default function Home() {
         <div className="project-list section-shell">
           {projects.map((project) => (
             <MotionProjectCard index={Number(project.index) - 1} className={`project-card ${project.accent}`} id={`project-${project.index}`} key={project.title}>
-              <div className="project-copy"><div className="project-number">{project.index}</div><p className="project-eyebrow">{project.eyebrow}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.route ? <a className="project-case-trigger" href={project.route} aria-label={`View the ${project.title} case study`}>View case study <ArrowUpRight size={17} /></a> : <a className="project-case-trigger" href="#contact" aria-label={`Discuss ${project.title}`}>Discuss this project <ArrowUpRight size={17} /></a>}<div className="project-result"><Check size={16} /><span>{project.result}</span></div></div>
+              <div className="project-copy"><div className="project-number">{project.index}</div><p className="project-eyebrow">{project.eyebrow}</p><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.route ? <a className="project-case-trigger" href={project.route} aria-label={`View the ${project.title} case study`}>View case study <ArrowUpRight size={17} /></a> : <a className="project-case-trigger" href="#contact" aria-label={`Discuss ${project.title}`}>Discuss this project <ArrowUpRight size={17} /></a>}{"live" in project && project.live && <a className="project-live-link" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.title} live demo (opens in a new tab)`}>Live demo <ArrowUpRight size={17} /></a>}<div className="project-result"><Check size={16} /><span>{project.result}</span></div></div>
               <div className="project-visual"><div className="project-preview-fit"><div className="project-preview-scale"><ProductPreview type={project.preview} /></div></div></div>
             </MotionProjectCard>
           ))}
