@@ -1,5 +1,8 @@
-﻿import { ArrowLeft, ArrowRight, ArrowUpRight, BrainCircuit, Check, Database, ShieldCheck, Workflow } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, BrainCircuit, Check, Database, ShieldCheck, Workflow } from "lucide-react";
+import { CaseRoute } from "../components/case/case-chrome";
+import { FitScale, Spotlight } from "../components/home/fx";
+import { ProductPreview } from "../components/product-preview";
+import { projects } from "../lib/home-data";
 
 type Study = { name: string; category: string; status: string; summary: string; description: string; stack: string[]; flow: string[]; decisions: string[][]; validation: string; limitations: string; live?: string; source?: string; sourceLabel?: string; reference?: string };
 
@@ -60,15 +63,83 @@ const studies: Record<"crimebase" | "tripweave" | "grahavani", Study> = {
 
 export function EngineeringCaseStudy({ project }: { project: keyof typeof studies }) {
   const study = studies[project];
-  const next = ({ crimebase: "tripweave", tripweave: "grahavani", grahavani: "crimebase" } as const)[project];
-  return <main className={`case-route engineering-case-route ${project}`}>
-    <header className="case-route-header"><Link href="/#work"><ArrowLeft size={16} /> Selected work</Link><Link href="/" className="case-route-brand"><span>GP</span><b>Guru Prasad</b></Link><a href="mailto:prassadh1994@gmail.com">Let&apos;s connect <ArrowUpRight size={16} /></a></header>
-    <article className="case-page engineering-case">
-      <section className="engineering-case-hero"><p className="eyebrow light"><span />{study.category}</p><span className="engineering-status">{study.status}</span><h1>{study.name}</h1><h2>{study.summary}</h2><p>{study.description}</p><div className="engineering-stack">{study.stack.map(tool => <span key={tool}>{tool}</span>)}</div><div className="engineering-links">{study.live && <a className="button primary" href={study.live} target="_blank" rel="noopener noreferrer">Open live demo <ArrowUpRight size={17} /></a>}{study.source && <a className="text-link" href={study.source} target="_blank" rel="noopener noreferrer">{study.sourceLabel}<ArrowUpRight size={17} /></a>}</div></section>
-      <section className="engineering-case-section"><p className="eyebrow"><span /> System flow</p><h2>From user intent to a useful result.</h2><div className="engineering-flow">{study.flow.map((step,i) => <div key={step}><small>0{i+1}</small><b>{step}</b>{i < study.flow.length-1 && <ArrowRight size={18} />}</div>)}</div></section>
-      <section className="engineering-case-section engineering-decisions"><p className="eyebrow"><span /> Engineering decisions</p><h2>How the application works.</h2><div className="engineering-decision-grid">{study.decisions.map(([title,description],i) => { const Icon = [Database, ShieldCheck, BrainCircuit, Workflow][i]; return <section key={title}><Icon size={25} /><h3>{title}</h3><p>{description}</p></section>; })}</div></section>
-      <section className="engineering-case-section"><p className="eyebrow"><span /> Validation & scope</p><h2>Clear about what is implemented.</h2><div className="engineering-scope"><div><Check size={22} /><h3>Validation evidence</h3><p>{study.validation}</p></div><div><ShieldCheck size={22} /><h3>Current boundaries</h3><p>{study.limitations}</p></div></div>{study.reference && <a className="text-link" href={study.reference} target="_blank" rel="noopener noreferrer">Read the repository documentation <ArrowUpRight size={16} /></a>}</section>
-      <section className="engineering-case-next"><p>Explore the next AI project</p><Link href={`/work/${next}`}>{studies[next].name}<ArrowUpRight size={28} /></Link></section>
-    </article><footer className="case-route-footer"><p>{study.name} · AI & full stack engineering</p><Link href="/#work">Back to selected work <ArrowLeft size={15} /></Link></footer>
-  </main>;
+  const meta = projects.find((p) => p.route === `/work/${project}`)!;
+  const icons = [Database, ShieldCheck, BrainCircuit, Workflow];
+  return (
+    <CaseRoute slug={project} title={study.name} live={study.live} className={`gp-ec-route tone-${meta.tone}`}>
+      <article className="gp-ec">
+        <header className="gp-ec-hero">
+          <div className="gp-ec-hero-bg" aria-hidden="true"><div className="gp-aurora a1" /><div className="gp-aurora a2" /><div className="gp-dotgrid" /></div>
+          <div className="gp-shell">
+            <div className="gp-ec-meta">
+              <p className="gp-label light"><span>{meta.index}</span> {study.category}</p>
+              <span className="gp-ec-status"><span className="gp-live" aria-hidden="true" /> {study.status}</span>
+            </div>
+            <h1>{study.name}</h1>
+            <p className="gp-ec-summary">{study.summary}</p>
+            <div className="gp-ec-hero-grid">
+              <p className="gp-ec-desc">{study.description}</p>
+              <div className="gp-ec-side">
+                <ul className="gp-ec-stack" aria-label="Technologies">{study.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+                <div className="gp-ec-ctas">
+                  {study.live && <a className="gp-btn gp-btn-primary" href={study.live} target="_blank" rel="noopener noreferrer">Open live demo <ArrowUpRight size={17} aria-hidden="true" /><span className="gp-sr"> (opens in a new tab)</span></a>}
+                  {study.source && <a className="gp-btn gp-btn-ghost" href={study.source} target="_blank" rel="noopener noreferrer">{study.sourceLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+                </div>
+              </div>
+            </div>
+            <div className="gp-ec-preview" aria-hidden="true"><div className="gp-card-glow" /><div className="gp-ec-frame"><FitScale><ProductPreview type={meta.preview} /></FitScale></div></div>
+          </div>
+        </header>
+
+        <section className="gp-ec-section gp-light">
+          <div className="gp-shell">
+            <div className="gp-ec-block">
+              <p className="gp-label"><span>01</span> System flow</p>
+              <h2>From user intent to a <em>useful result.</em></h2>
+            </div>
+            <ol className="gp-ec-flow">
+              {study.flow.map((step, i) => <li key={step}><span>{String(i + 1).padStart(2, "0")}</span><b>{step}</b></li>)}
+            </ol>
+          </div>
+        </section>
+
+        <section className="gp-ec-section gp-ec-dark">
+          <div className="gp-shell">
+            <div className="gp-ec-block">
+              <p className="gp-label light"><span>02</span> Engineering decisions</p>
+              <h2>How the application <em>works.</em></h2>
+            </div>
+            <div className="gp-ec-decisions">
+              {study.decisions.map(([title, description], i) => {
+                const Icon = icons[i % icons.length];
+                return (
+                  <article key={title}>
+                    <Spotlight className="gp-tile">
+                      <div className="gp-tile-head"><Icon size={20} aria-hidden="true" /><span>Decision {String(i + 1).padStart(2, "0")}</span></div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </Spotlight>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="gp-ec-section gp-light">
+          <div className="gp-shell">
+            <div className="gp-ec-block">
+              <p className="gp-label"><span>03</span> Validation &amp; scope</p>
+              <h2>Clear about what is <em>implemented.</em></h2>
+            </div>
+            <div className="gp-ec-scope">
+              <div className="gp-ec-block"><Check size={22} aria-hidden="true" /><h3>Validation evidence</h3><p>{study.validation}</p></div>
+              <div className="gp-ec-block"><ShieldCheck size={22} aria-hidden="true" /><h3>Current boundaries</h3><p>{study.limitations}</p></div>
+            </div>
+            {study.reference && <a className="gp-ec-doc" href={study.reference} target="_blank" rel="noopener noreferrer">Read the repository documentation <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          </div>
+        </section>
+      </article>
+    </CaseRoute>
+  );
 }
