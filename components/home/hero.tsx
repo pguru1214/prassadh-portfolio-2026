@@ -112,8 +112,8 @@ export function Hero() {
 
       <div className="gp-hero-inner gp-shell">
         <motion.div className="gp-hero-copy" style={{ y: lift, opacity: fade }}>
-          <p className="gp-kicker" data-hero-fade><span className="gp-live" aria-hidden="true" /> Senior AI Full Stack Engineer <span className="gp-kicker-sep">/</span> UX Designer</p>
-          <h1 className="gp-hero-title">Intelligence, engineered with <em>empathy.</em></h1>
+          <h1 className="gp-kicker" data-hero-fade><span className="gp-live" aria-hidden="true" /> <span className="gp-kicker-name">Guru Prasad</span> <span className="gp-kicker-sep" aria-hidden="true">·</span> <span>Senior AI Full Stack Engineer <span className="gp-kicker-sep">/</span> UX Designer</span></h1>
+          <p className="gp-hero-title">Intelligence, engineered with <em>empathy.</em></p>
           <p className="gp-hero-lede" data-hero-fade>
             I&apos;m <strong>Guru Prasad</strong>. For 6.6+ years I&apos;ve built AI products end to end, from RAG pipelines, agent workflows and MCP integrations
             to the interfaces that make people trust them. I think like a designer and build like an engineer.

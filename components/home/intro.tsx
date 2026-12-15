@@ -25,13 +25,13 @@ export function Intro() {
     const ctx = gsap.context(() => {
       const counter = { v: 0 };
       const tl = gsap.timeline({ onComplete: finish });
-      tl.from(".gp-intro-mark", { scale: 0.6, autoAlpha: 0, duration: 0.6, ease: "expo.out" })
+      tl.from(".gp-intro-mark", { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "expo.out" })
         .from(".gp-intro-meta", { y: 14, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, "<0.1")
-        .to(counter, { v: 100, duration: 1.25, ease: "power2.inOut", onUpdate: () => { setCount(Math.round(counter.v)); setStep(Math.min(3, Math.floor(counter.v / 25.01))); } }, 0.15)
-        .to(".gp-intro-bar i", { scaleX: 1, duration: 1.25, ease: "power2.inOut" }, 0.15)
-        .to(".gp-intro-content", { y: -30, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, "+=0.05")
-        .to(".gp-intro-panel", { yPercent: -101, duration: 0.95, ease: "expo.inOut", stagger: 0.07 }, "-=0.1")
-        .add(() => window.dispatchEvent(new Event("gp:intro-lift")), "-=0.75");
+        .to(counter, { v: 100, duration: 0.8, ease: "power2.inOut", onUpdate: () => { setCount(Math.round(counter.v)); setStep(Math.min(3, Math.floor(counter.v / 25.01))); } }, 0.15)
+        .to(".gp-intro-bar i", { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 0.15)
+        .to(".gp-intro-content", { y: -30, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, "+=0.02")
+        .to(".gp-intro-panel", { yPercent: -101, duration: 0.8, ease: "expo.inOut", stagger: 0.05 }, "-=0.1")
+        .add(() => window.dispatchEvent(new Event("gp:intro-lift")), "-=0.6");
     }, el);
     return () => ctx.revert();
   }, []);

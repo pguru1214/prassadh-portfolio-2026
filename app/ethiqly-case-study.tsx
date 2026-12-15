@@ -58,7 +58,7 @@ export function EthiqlyCaseStudyPage() {
           <div className="case-hero-grid">
             <div>
               <p className="case-eyebrow">Ethiqly · Classroom + Grading</p>
-              <h2 id="ethiqly-title" className="case-title">Ethiqly</h2>
+              <h1 id="ethiqly-title" className="case-title">Ethiqly</h1>
               <p id="ethiqly-description" className="case-description">Designing and building a cohesive learning suite that helps educators create assignments, review student writing and deliver useful AI-assisted feedback.</p>
               <div className="case-role-row"><span>UI engineering</span><span>Product UX</span><span>React</span><span>Redux</span><span>Figma</span><span>WCAG</span></div>
             </div>

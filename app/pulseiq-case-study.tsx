@@ -50,7 +50,7 @@ export function PulseIQCaseStudyPage() {
           <div className="case-hero-grid">
             <div>
               <p className="case-eyebrow">PulseIQ · AskRocky administration</p>
-              <h2 id="pulseiq-title" className="case-title">PulseIQ</h2>
+              <h1 id="pulseiq-title" className="case-title">PulseIQ</h1>
               <p id="pulseiq-description" className="case-description">Designing and building an operational intelligence layer that helps product and support teams understand chatbot health, inspect conversation evidence and govern trusted knowledge.</p>
               <div className="case-role-row"><span>Product UX</span><span>UI engineering</span><span>React</span><span>Analytics UX</span><span>Design system</span><span>WCAG</span></div>
             </div>

@@ -9,7 +9,7 @@ export function onIntroDone(cb: () => void) {
   if (html.dataset.intro === "seen" || html.dataset.intro === "done") { cb(); return () => {}; }
   let fired = false;
   const handler = () => { if (fired) return; fired = true; cleanup(); cb(); };
-  const fallback = window.setTimeout(handler, 3400);
+  const fallback = window.setTimeout(handler, 2600);
   function cleanup() {
     window.removeEventListener("gp:intro-lift", handler);
     window.removeEventListener("gp:intro-done", handler);

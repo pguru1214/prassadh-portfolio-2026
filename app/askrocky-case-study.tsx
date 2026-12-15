@@ -88,7 +88,7 @@ export function AskRockyCaseStudyPage() {
             <div className="case-hero-grid">
               <div>
                 <p className="case-eyebrow">AllianceHCM · ClearPath · ValueLabs</p>
-                <h2 id="askrocky-title" className="case-title">AskRocky</h2>
+                <h1 id="askrocky-title" className="case-title">AskRocky</h1>
                 <p id="askrocky-description" className="case-description">
                   Designing and building a trustworthy AI assistant embedded inside ClearPath for complex sales, HR, payroll and onboarding workflows.
                 </p>

@@ -1,13 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { GOOGLE_SITE_VERIFICATION, KEYWORDS, PERSON, SITE_URL } from "../lib/site";
 import "./globals.css";
 import "./home.css";
 import "./case.css";
 
+const DEFAULT_TITLE = "Guru Prasad | Senior AI Full Stack Engineer & UX Designer";
+
 export const metadata: Metadata = {
-  title: "Guru Prasad | Senior AI Full Stack Engineer",
-  description: "Guru Prasad is a Senior AI Full Stack Engineer and UX designer building RAG, agentic AI and MCP-powered products with React, TypeScript, Python and FastAPI.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: "%s | Guru Prasad" },
+  description: PERSON.description,
+  keywords: KEYWORDS,
+  applicationName: "Guru Prasad Portfolio",
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  publisher: PERSON.name,
+  category: "technology",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: "Guru Prasad",
+    title: DEFAULT_TITLE,
+    description: PERSON.description,
+    locale: "en_IN",
+    firstName: "Guru",
+    lastName: "Prasad",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Guru Prasad, Senior AI Full Stack Engineer and UX Designer" }],
+  },
+  twitter: { card: "summary_large_image", title: DEFAULT_TITLE, description: PERSON.description, images: ["/og.png"] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/apple-touch-icon.png" },
 };
 
 /** Runs before hydration: enables JS-only styles and skips the intro on repeat visits in a session. */
